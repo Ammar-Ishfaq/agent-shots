@@ -1,0 +1,62 @@
+{
+  "name": "agent-shots",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Headless App Store / Google Play screenshot generator CLI for AI agents.",
+  "license": "MIT",
+  "author": "Ammar Ishfaq",
+  "homepage": "https://github.com/Ammar-Ishfaq/agent-shots#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ammar-Ishfaq/agent-shots.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ammar-Ishfaq/agent-shots/issues"
+  },
+  "keywords": [
+    "app-store-screenshots",
+    "play-store-screenshots",
+    "screenshots",
+    "marketing-assets",
+    "ai-agents",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "cli",
+    "playwright"
+  ],
+  "bin": {
+    "agent-shots": "bin/agent-shots.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "mcp/",
+    "schema/",
+    "tools/",
+    "examples/",
+    "SKILL.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/deck-builder.test.mjs",
+    "test:mcp": "node --test test/mcp.test.mjs",
+    "test:e2e": "AGENT_SHOTS_E2E=1 node --test test/integration.test.mjs test/mcp.test.mjs",
+    "prepublishOnly": "npm test",
+    "render": "node bin/agent-shots.mjs render",
+    "doctor": "node bin/agent-shots.mjs doctor",
+    "mcp": "node mcp/server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "jszip": "^3.10.2",
+    "playwright-core": "^1.66.0",
+    "zod": "^4.6.7"
+  }
+}

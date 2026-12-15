@@ -1,0 +1,26 @@
+{
+  "appName": "Habitly",
+  "device": "iphone",
+  "theme": "clean-light",
+  "connectedCanvas": true,
+  "locales": ["en"],
+  "slides": [
+    {
+      "layout": "hero",
+      "label": "MEET YOUR APP",
+      "headline": "Meet your\nhabits",
+      "screenshot": "./shots/01.png"
+    },
+    {
+      "layout": "device-bottom",
+      "label": "STREAKS",
+      "headline": "Build streaks\nthat stick",
+      "screenshot": "./shots/02.png"
+    },
+    {
+      "layout": "no-device",
+      "label": "MORE",
+      "headline": "And so\nmuch more."
+    }
+  ]
+}

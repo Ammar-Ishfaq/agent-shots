@@ -1,0 +1,21 @@
+{
+  "appName": "Pulse",
+  "device": "android",
+  "theme": "dark-bold",
+  "connectedCanvas": true,
+  "locales": ["en"],
+  "slides": [
+    {
+      "layout": "hero",
+      "label": "PULSE",
+      "headline": "Your day,\nat a glance",
+      "screenshot": "../habitly/shots/01.png"
+    },
+    {
+      "layout": "device-bottom",
+      "label": "TRACK",
+      "headline": "Run without\nthinking",
+      "screenshot": "../habitly/shots/02.png"
+    }
+  ]
+}

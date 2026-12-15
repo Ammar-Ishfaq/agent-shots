@@ -1,0 +1,167 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_screenshots",
+    "description": "Render App Store / Google Play marketing screenshots from a deck manifest and raw app screenshots. Returns PNG paths and a JSON summary.",
+    "parameters": {
+      "description": "Render App Store / Google Play marketing screenshots from a deck manifest and raw app screenshots. Returns PNG paths and a JSON summary.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest"
+      ],
+      "properties": {
+        "manifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "appName",
+            "slides"
+          ],
+          "properties": {
+            "appName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "device": {
+              "type": "string",
+              "enum": [
+                "iphone",
+                "ipad",
+                "android",
+                "android-7",
+                "android-10",
+                "feature-graphic"
+              ]
+            },
+            "orientation": {
+              "type": "string",
+              "enum": [
+                "portrait",
+                "landscape"
+              ]
+            },
+            "theme": {
+              "type": "string",
+              "enum": [
+                "clean-light",
+                "dark-bold",
+                "warm-editorial",
+                "ocean-fresh",
+                "bloom-roast"
+              ]
+            },
+            "connectedCanvas": {
+              "type": "boolean"
+            },
+            "locales": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "locale": {
+              "type": "string"
+            },
+            "appIcon": {
+              "type": "string"
+            },
+            "slides": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "headline"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "layout": {
+                    "type": "string",
+                    "enum": [
+                      "hero",
+                      "device-bottom",
+                      "device-top",
+                      "two-devices",
+                      "no-device",
+                      "split-landscape",
+                      "feature-graphic"
+                    ]
+                  },
+                  "headline": {
+                    "$ref": "#/$defs/localized"
+                  },
+                  "label": {
+                    "$ref": "#/$defs/localized"
+                  },
+                  "screenshot": {
+                    "type": "string"
+                  },
+                  "screenshotSecondary": {
+                    "type": "string"
+                  },
+                  "inverted": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "outDir": {
+          "type": "string",
+          "description": "Absolute output directory. Defaults to <baseDir>/screenshots-out."
+        },
+        "baseDir": {
+          "type": "string",
+          "description": "Base directory for relative screenshot paths. Defaults to the server process cwd."
+        },
+        "zip": {
+          "type": "boolean",
+          "description": "Also write <outDir>/bundle.zip."
+        },
+        "device": {
+          "type": "string",
+          "enum": [
+            "iphone",
+            "ipad",
+            "android",
+            "android-7",
+            "android-10",
+            "feature-graphic"
+          ],
+          "description": "Override the manifest device."
+        },
+        "locales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Override the manifest locales."
+        }
+      },
+      "$defs": {
+        "localized": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "A string, or a { locale: string } map. Newlines create line breaks."
+        }
+      }
+    }
+  }
+}
