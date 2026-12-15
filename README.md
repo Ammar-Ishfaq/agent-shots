@@ -1,6 +1,12 @@
 # agent-shots
 
+[![npm version](https://img.shields.io/npm/v/agent-shots.svg)](https://www.npmjs.com/package/agent-shots)
+[![npm downloads](https://img.shields.io/npm/dm/agent-shots.svg)](https://www.npmjs.com/package/agent-shots)
+[![license](https://img.shields.io/npm/l/agent-shots.svg)](https://github.com/Ammar-Ishfaq/agent-shots/blob/main/LICENSE)
+
 Headless App Store / Google Play screenshot generator for AI agents.
+
+**npm:** [npmjs.com/package/agent-shots](https://www.npmjs.com/package/agent-shots)
 
 You give it a small JSON manifest and your raw app screenshots; it returns
 store-ready PNGs at every required resolution, using the same editor that
@@ -19,7 +25,7 @@ Because the interface is a plain CLI, any agent that can run shell commands
 
 ## Install
 
-From npm:
+From npm ([npmjs.com/package/agent-shots](https://www.npmjs.com/package/agent-shots)):
 
 ```bash
 npm install -g agent-shots
