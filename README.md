@@ -15,6 +15,8 @@ produces them interactively — rendered in headless Chrome.
 Because the interface is a plain CLI, any agent that can run shell commands
 (Claude, DeepSeek, Kimi, …) can use it. See `SKILL.md` for the agent-facing guide.
 
+![Example output — the three slides from examples/habitly](docs/demo.gif)
+
 ## Requirements
 
 - Node.js >= 18
