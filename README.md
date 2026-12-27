@@ -260,6 +260,9 @@ browser.
 
 MIT — see [LICENSE](LICENSE).
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/ammar-ishfaq/agent-shots)](https://m8ven.ai/mcp/ammar-ishfaq/agent-shots?s=readme)
+
+
 ## Layout
 
 ```
