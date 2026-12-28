@@ -1,6 +1,6 @@
 {
   "name": "agent-shots",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Headless App Store / Google Play screenshot generator CLI for AI agents.",
   "license": "MIT",
