@@ -17,6 +17,7 @@ const USAGE = `agent-shots — headless App Store / Google Play screenshot gener
 Usage:
   agent-shots render -m <deck.json> -o <out-dir> [options]
   agent-shots doctor
+  agent-shots mcp        Start the MCP server (stdio)
 
 Render options:
   -m, --manifest <file>   Deck manifest JSON (required). {"-" reads stdin.}
@@ -229,6 +230,7 @@ async function main() {
   const command = args._[0] || "render";
   if (command === "render") await cmdRender(args);
   else if (command === "doctor") await cmdDoctor();
+  else if (command === "mcp") await import("../mcp/server.mjs");
   else throw new UsageError(`Unknown command: ${command}`);
 }
 

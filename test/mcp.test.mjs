@@ -9,10 +9,10 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 const E2E = process.env.AGENT_SHOTS_E2E === "1";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-async function withClient(fn) {
+async function withClient(fn, entry = [path.join(root, "mcp", "server.mjs")]) {
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [path.join(root, "mcp", "server.mjs")],
+    args: entry,
     cwd: root,
     env: { ...process.env },
     stderr: "pipe",
@@ -46,6 +46,13 @@ test("MCP server exposes tools and device metadata", async () => {
     assert.ok(data.devices.iphone.sizes.includes("1320x2868"));
     assert.ok(data.layouts.includes("device-bottom"));
   });
+});
+
+test("`agent-shots mcp` starts the same server", async () => {
+  await withClient(async (client) => {
+    const { tools } = await client.listTools();
+    assert.equal(tools.length, 2);
+  }, [path.join(root, "bin", "agent-shots.mjs"), "mcp"]);
 });
 
 test("MCP generate_screenshots renders a deck", { skip: !E2E }, async () => {
