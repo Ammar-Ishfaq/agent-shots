@@ -31,6 +31,12 @@ test("MCP server exposes tools and device metadata", async () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
     assert.deepEqual(names, ["generate_screenshots", "list_devices"]);
+    for (const tool of tools) {
+      assert.equal(tool.inputSchema.type, "object", tool.name);
+      for (const hint of ["readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"]) {
+        assert.equal(typeof tool.annotations[hint], "boolean", `${tool.name} ${hint}`);
+      }
+    }
 
     const res = await client.callTool({ name: "list_devices", arguments: {} });
     assert.equal(res.isError, undefined);

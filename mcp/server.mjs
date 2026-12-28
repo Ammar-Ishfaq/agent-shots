@@ -71,6 +71,7 @@ server.registerTool(
     annotations: {
       readOnlyHint: false,
       destructiveHint: false,
+      idempotentHint: true,
       openWorldHint: false,
     },
   },
@@ -95,7 +96,13 @@ server.registerTool(
     title: "List supported devices",
     description:
       "List the devices, layouts, and themes agent-shots supports, with canvas dimensions and required export sizes.",
-    annotations: { readOnlyHint: true },
+    inputSchema: {},
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
   },
   async () => {
     const devices = Object.fromEntries(

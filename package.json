@@ -26,7 +26,8 @@
     "playwright"
   ],
   "bin": {
-    "agent-shots": "bin/agent-shots.mjs"
+    "agent-shots": "bin/agent-shots.mjs",
+    "agent-shots-mcp": "mcp/server.mjs"
   },
   "exports": {
     ".": "./src/index.mjs"

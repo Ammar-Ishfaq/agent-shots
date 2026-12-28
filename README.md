@@ -125,11 +125,13 @@ Exit codes: `0` success, `1` runtime failure, `2` usage/manifest error.
 
 ## Use as an MCP plugin
 
-Run the included stdio MCP server:
+Run the stdio MCP server straight from npm, with nothing to clone:
 
 ```bash
-node mcp/server.mjs        # or: npm run mcp
+npx -y -p agent-shots agent-shots-mcp
 ```
+
+From a local checkout, use `npm run mcp`.
 
 It exposes two tools:
 
@@ -144,8 +146,8 @@ Register it in any MCP-capable client by pointing at the command. Claude Desktop
 {
   "mcpServers": {
     "agent-shots": {
-      "command": "node",
-      "args": ["/absolute/path/to/agent-shots/mcp/server.mjs"]
+      "command": "npx",
+      "args": ["-y", "-p", "agent-shots", "agent-shots-mcp"]
     }
   }
 }
@@ -154,7 +156,7 @@ Register it in any MCP-capable client by pointing at the command. Claude Desktop
 Command Code:
 
 ```bash
-cmd mcp add --scope user agent-shots -- node /absolute/path/to/agent-shots/mcp/server.mjs
+cmd mcp add --scope user agent-shots -- npx -y -p agent-shots agent-shots-mcp
 ```
 
 Then inside a session `/mcp` shows the server, and its tools appear as
