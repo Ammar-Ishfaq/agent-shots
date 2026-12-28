@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write # create the GitHub release
-  id-token: write # npm trusted publishing (no token stored)
+  id-token: write # npm trusted publishing and MCP Registry login (no token stored)
 
 jobs:
   release:
@@ -29,3 +29,15 @@ jobs:
         run: |
           npm pack
           gh release create "$GITHUB_REF_NAME" ./*.tgz --verify-tag --generate-notes
+      # Last, so a registry problem cannot block npm or the GitHub release.
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.45
+          MCP_PUBLISHER_SHA256: bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83
+        run: |
+          file=mcp-publisher_linux_amd64.tar.gz
+          curl -fsSLo "$RUNNER_TEMP/$file" "https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/$file"
+          echo "$MCP_PUBLISHER_SHA256  $RUNNER_TEMP/$file" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish --skip-existing

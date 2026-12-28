@@ -26,7 +26,8 @@
 ## What happens
 
 The pushed `v*` tag starts `.github/workflows/release.yml`, which runs the tests,
-publishes to npm and creates a GitHub release. Do not run `npm publish` yourself.
+publishes to npm, creates a GitHub release and then publishes `server.json` to the
+MCP Registry. Do not run `npm publish` or `mcp-publisher publish` yourself.
 
 ## If it fails
 
@@ -36,3 +37,5 @@ publishes to npm and creates a GitHub release. Do not run `npm publish` yourself
   `npm publish` allowed).
 - **npm published but the GitHub release failed:** do not reuse the version.
   Create the release by hand from the existing tag.
+- **Only the MCP Registry step failed:** npm and GitHub are already done. From a
+  checkout of the tag, run `mcp-publisher login github && mcp-publisher publish`.
