@@ -2,6 +2,8 @@
 
 [![npm version](https://img.shields.io/npm/v/agent-shots.svg)](https://www.npmjs.com/package/agent-shots)
 [![npm downloads](https://img.shields.io/npm/dm/agent-shots.svg)](https://www.npmjs.com/package/agent-shots)
+[![Agent Shots MCP on mcprush](https://mcprush.com/badge/agent-shots-mcp/score.svg)](https://mcprush.com/to/agent-shots-mcp?ref=badge)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ammar-ishfaq-agent-shots-4vun3g?v=d76014c8d4d4a4e63582c999dab51e9f)](https://m8ven.ai/mcp/ammar-ishfaq-agent-shots-4vun3g?s=readme)
 [![license](https://img.shields.io/npm/l/agent-shots.svg)](https://github.com/Ammar-Ishfaq/agent-shots/blob/main/LICENSE)
 
 Headless App Store / Google Play screenshot generator for AI agents.
@@ -261,8 +263,6 @@ browser.
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-[![M8ven Score](https://m8ven.ai/badge/mcp/ammar-ishfaq-agent-shots-4vun3g?v=d76014c8d4d4a4e63582c999dab51e9f)](https://m8ven.ai/mcp/ammar-ishfaq-agent-shots-4vun3g?s=readme)
 
 
 ## Layout
